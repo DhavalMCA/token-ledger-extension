@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 166" width="880" height="166" role="img" aria-label="How Token Ledger works: Send prompt, Count locally, Store counts only, Popup and Dashboard">
+  <style>
+    .frame { fill: #f6f7f3; stroke: #dfe6e1; stroke-width: 1; }
+    .box { fill: #ffffff; stroke: #ccd9d1; stroke-width: 1.25; }
+    .step-num { font: 700 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #086352; }
+    .step-title { font: 650 14px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #142e28; }
+    .step-sub { font: 400 11.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #586d68; }
+    .badge { fill: #e3f3e7; }
+    .badge-txt { font: 600 11.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #105e48; }
+    .line { stroke: #9cc4b8; stroke-width: 2; stroke-dasharray: 5 5; animation: dash 1.2s linear infinite; }
+    .s1 { animation: cardGlow 8s ease-in-out infinite 0s; }
+    .s2 { animation: cardGlow 8s ease-in-out infinite 2s; }
+    .s3 { animation: cardGlow 8s ease-in-out infinite 4s; }
+    .s4 { animation: cardGlow 8s ease-in-out infinite 6s; }
+    .pulse-dot { fill: #086352; animation: travel 8s ease-in-out infinite; }
+    .c-claude { fill: #c65b32; }
+    .c-gpt { fill: #107b65; }
+
+    @keyframes dash {
+      to { stroke-dashoffset: -20; }
+    }
+    @keyframes cardGlow {
+      0%, 24%, 100% { stroke: #ccd9d1; stroke-width: 1.25; }
+      8%, 18% { stroke: #086352; stroke-width: 2; }
+    }
+    @keyframes travel {
+      0% { transform: translateX(0px); opacity: 0; }
+      6% { opacity: 1; }
+      94% { opacity: 1; }
+      100% { transform: translateX(657px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .line, .s1, .s2, .s3, .s4, .pulse-dot { animation: none; }
+      .pulse-dot { opacity: 0; }
+    }
+  </style>
+
+  <rect class="frame" x="0.5" y="0.5" width="879" height="165" rx="16"/>
+
+  <!-- Connectors -->
+  <line class="line" x1="202" y1="64" x2="236" y2="64"/>
+  <line class="line" x1="422" y1="64" x2="456" y2="64"/>
+  <line class="line" x1="642" y1="64" x2="676" y2="64"/>
+
+  <!-- Step 1 -->
+  <rect class="box s1" x="20" y="20" width="182" height="88" rx="12"/>
+  <text class="step-num" x="36" y="42">STEP 1</text>
+  <text class="step-title" x="36" y="64">Send a message</text>
+  <text class="step-sub" x="36" y="83">Prompt &amp; visible reply</text>
+  <circle class="c-claude" cx="164" cy="39" r="4"/>
+  <circle class="c-gpt" cx="177" cy="39" r="4"/>
+
+  <!-- Step 2 -->
+  <rect class="box s2" x="236" y="20" width="186" height="88" rx="12"/>
+  <text class="step-num" x="252" y="42">STEP 2</text>
+  <text class="step-title" x="252" y="64">Count locally</text>
+  <text class="step-sub" x="252" y="83">o200k_base + Claude images</text>
+
+  <!-- Step 3 -->
+  <rect class="box s3" x="456" y="20" width="186" height="88" rx="12"/>
+  <text class="step-num" x="472" y="42">STEP 3</text>
+  <text class="step-title" x="472" y="64">Save counts only</text>
+  <text class="step-sub" x="472" y="83">chrome.storage.local</text>
+
+  <!-- Step 4 -->
+  <rect class="box s4" x="676" y="20" width="184" height="88" rx="12"/>
+  <text class="step-num" x="692" y="42">STEP 4</text>
+  <text class="step-title" x="692" y="64">View &amp; budget</text>
+  <text class="step-sub" x="692" y="83">Popup, icon &amp; dashboard</text>
+
+  <!-- Travelling dot along a subtle track below the steps -->
+  <line x1="111" y1="120" x2="768" y2="120" stroke="#dfe6e1" stroke-width="2" stroke-linecap="round"/>
+  <circle class="pulse-dot" cx="111" cy="120" r="4"/>
+
+  <!-- Privacy footer badge -->
+  <rect class="badge" x="280" y="133" width="320" height="22" rx="11"/>
+  <text class="badge-txt" x="440" y="148" text-anchor="middle">No external requests · connect-src 'none'</text>
+</svg>

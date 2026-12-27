@@ -1,6 +1,10 @@
+![Token Ledger v1.1.3 — local-only AI chat token estimator](assets/banner.svg)
+
 # Token Ledger
 
 Token Ledger (v1.1.3) is a local-only Chrome extension that estimates visible input and output tokens across AI web chats, tracks personal budgets, and reads supported usage panels.
+
+![How Token Ledger works](assets/flow.svg)
 
 ## Screenshots
 
