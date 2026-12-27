@@ -1,0 +1,259 @@
+Token Ledger 1.1.2 for desktop Chrome 120 or later
+
+Update an existing installation
+
+1. Extract this ZIP to a temporary folder.
+2. Copy the contents of the new extension folder into your existing
+   extension folder. Replace the matching files, including manifest.json.
+   Keep the original folder in place. Do not uninstall or load a second copy.
+3. Open chrome://extensions and click Reload on Token Ledger. Refresh
+   all open AI tabs. The toolbar popup should show v1.1.2.
+
+Recover missing ChatGPT output
+
+If ChatGPT has finished answering and the toolbar popup still shows a
+missing reply, open the chat where you sent the prompt.
+
+1. Click Token Ledger in Chrome’s toolbar, then Find replies.
+2. Check the prompt and answer for each time shown. Expand the answer
+   preview to read it. Suggested matches use input counts and can be
+   wrong. Pick another prompt from the list or leave the entry on Skip.
+3. Choose Save replies. Only the output totals for those entries should
+   change. Input totals and the number of entries stay the same.
+
+Repeat this for any other affected chat. Find replies looks at up to 24
+recent prompt and reply pairs loaded on the page. You can review up to
+12 missing entries per scan. The extension processes the text locally
+when you request a scan. It saves counts only after you confirm.
+
+If an answer is missing from the list, select the answer on the page.
+Open the popup, choose Recover reply, check the time and input count,
+then check the preview or paste the reply and choose Save reply. Use
+Edit output for a partial count. Automatic entries can be corrected for up
+to 24 hours. Avoid Add usage for a prompt that already has an entry.
+
+Check automatic tracking
+
+Send the following line as a new message without punctuation or quotes.
+
+Reply with only the word banana
+
+If the reply is exactly banana, the local count should increase by 6 input
+tokens and 1 output token in a single new entry. For a different reply,
+the output will vary. Wait for the answer to finish, then reopen the popup.
+If output is still zero, choose Check this tab before refreshing.
+
+Changes in version 1.1.2
+
+Token Ledger now reads the final answer in ChatGPT's updated conversation
+view and recognises the author headings even when the page includes hidden
+labels. The tracker retries a failed startup connection. Check this tab
+also shows the size of the latest visible answer, including on pages where
+no new message has been sent since the extension was loaded.
+
+Changes in version 1.1.1
+
+The tracker now keeps watching through same-chat navigation events and
+matches labelled ChatGPT replies to the sent prompt. It recognises more
+chat layouts and ignores late input-only updates that would erase output.
+Find replies lets you review missing answers from the open chat.
+No additional Chrome permissions are required.
+
+Use the floating icon
+
+On supported sites, look for the green Token Ledger icon near the right
+edge. It recognises the website automatically. You can enable another
+trusted AI chat site from the Chrome toolbar popup.
+
+• Drag the icon anywhere on the page. Its position is saved per AI tool.
+  With the icon focused, you can move it with the arrow keys. Hold Shift
+  for bigger steps.
+• The small badge shows estimated tokens tracked on this page today.
+  Click to see the AI tool name, input and output counts, percentages
+  and entries. All pages shows today's totals for that AI tool alone.
+• The ring around the floating icon shows the current tool's personal
+  budget usage when a tool budget is set. You can also see the most
+  recent provider snapshot where available.
+• Click outside or press Escape to close. Hide icon leaves tracking on.
+  To restore the icon or reset its position, open the extension popup
+  from Chrome’s toolbar on the corresponding AI site.
+
+This page includes new automatic entries from version 1.1.0 onward.
+Older and manually added entries still appear in All pages. Page totals
+are grouped by the website and address path, including hash routes that
+start with #/. Query strings and ordinary bookmarks are ignored. Chats
+that share the same path can therefore share a count. The extension
+recognises the AI website, not the underlying model or signed-in account.
+
+Try it with a new chat. Send a message and watch the badge. Open another
+chat on the same website and check both views. The first view should
+follow the page, while All pages retains your total for the tool.
+
+Read your usage percentages in the toolbar popup
+
+With an All tools budget, the ring shows the percentage used in the
+current budget period. The line below shows the percentage and token
+count left. For example, 250 tokens of a 1,000-token budget is 25% used
+and 75% left. Going over budget can show more than 100% used.
+
+Without an All tools budget, the ring shows the input share of today's recorded
+tokens. In both modes you can see the input and output percentages.
+Usage by tool shows each tool's share of recorded tokens. A single
+tool showing 100% means all recorded usage came from that tool.
+
+The provider snapshot is separate. If the provider shows a supported
+percentage in its usage settings, the snapshot shows both the percentage
+used and the percentage left. It may be out of date. Always look at the
+label to see which balance the percentage describes.
+
+Fix an incomplete reply
+
+Select the complete answer on the chat page. Open Token Ledger and choose
+Edit output. Match the time and the old output count, check the text
+or paste it yourself, and choose Replace output. The new count replaces
+the previous count. The number of entries and input tokens stay the same.
+Manual corrections stop automatic updates for that specific reply.
+Recent automatic entries are available for correction for up to 24 hours.
+
+Recover an input-only entry
+
+If a reply finished and Output still shows zero, highlight just that
+answer on the page. Open Token Ledger → Recover reply. Select the matching
+prompt time. Verify the preview or paste the answer, then click Save reply.
+The extension updates the existing entry. It keeps the original input and
+entry count. If the preview shows a newer reply, replace it with the
+correct one before saving. The button appears for recent prompts with no
+output. If the entry has expired, use Add usage with the reply only.
+
+Check this tab shows the local tracker version, detection method and
+counts. It does not display message text or page addresses. Check it
+on a fresh send before refreshing the page if a count seems wrong.
+
+On ChatGPT, the tracker can match a newly displayed prompt to the
+visible text added after it when normal message labels are absent.
+It ignores common controls, hidden text and loading indicators. Layout
+changes or unrelated updates can still cause missed or inaccurate counts.
+It can reconnect a pending prompt after a refresh in the same tab for
+up to ten minutes when the latest visible prompt and page match.
+
+First installation
+
+1. Extract the ZIP to a folder you can leave on your computer.
+2. Open chrome://extensions in Chrome and turn on Developer mode.
+3. Click Load unpacked and choose the extracted folder named extension.
+   You should see manifest.json inside that folder.
+4. Pin Token Ledger from Chrome’s Extensions menu. Refresh open AI chat tabs.
+5. Open Token Ledger → Dashboard → Settings → Run check. This tests the
+   local installation. To check a site, send a new message and look for
+   input and output totals after the reply appears.
+
+The extension is ready to load. No build step, API key or subscription to
+Token Ledger is required. Keep the extracted extension folder in place.
+Chrome’s installation guide
+https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world
+
+Read your remaining balance
+
+Choose Set a personal token budget in the popup. Set one daily, weekly or
+monthly budget for all tools, or separate ones for individual tools in
+Dashboard → Sites & limits. The popup shows the remaining amount after
+subtracting usage in that period. For example, after 1,200 counted tokens,
+a 5,000-token daily budget has 3,800 left. Only choose a budget you want
+to track. It does not determine what a provider will allow.
+
+Days start at local midnight, weeks on Monday and months on the first.
+The toolbar shows today’s total. Amber means at least one budget is 80%
+used. Red means a budget has been reached. The extension never blocks a
+message.
+
+To see a provider balance, open its usage panel, leave it visible for a
+few seconds and reopen the extension. Look under Provider snapshot or
+Dashboard → Sites & limits. These are the providers’ documented paths.
+
+ChatGPT    Settings → Usage, where available
+https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits
+
+Claude     Settings → Usage
+https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+
+Gemini     Settings → Usage limits
+https://support.google.com/gemini/answer/16275805?hl=en
+
+Snapshots show the most recent recognised English labels on the page.
+They expire after 24 hours and may go stale sooner. A reading of 30% used
+is shown as 70% left. Percentages are never converted to tokens. On other
+sites Token Ledger looks for explicit token, message or credit counts in
+recognisable usage panels. Some layouts or plans do not provide a reading.
+Check the provider’s own panel for current limits and reset times.
+
+Track new web chats
+
+Built-in profiles cover ChatGPT, Claude, Gemini, Perplexity, Microsoft
+Copilot, Grok, DeepSeek, Mistral Le Chat, Poe, Qwen, Google AI Studio,
+Kimi, Meta AI, You.com and OpenRouter Chat. Detection varies by layout.
+
+For another site, open the AI chat and select Enable site in the popup.
+Grant access only on a trusted chat site. The permission covers that
+hostname, scheme and all its ports. HTTPS sites and local apps at HTTP
+localhost or 127.0.0.1 are eligible. Use Dashboard → Sites & limits to
+remove a custom site or change CSS selectors for its editor, send button
+and each reply container. Leave fields blank to restore automatic detection.
+
+Automatic tracking starts with new sends in the current browser profile.
+It skips existing history and does not cover phone apps, desktop apps,
+terminal tools, API calls, other browser profiles or incognito tabs.
+To include a completely missed entry, choose Add usage. Enter known input and output
+counts, or paste text to count it locally. For missing replies, use Recover reply first. Each manual submission creates one entry for today.
+You can also preview a count and cancel without saving it.
+
+Accuracy and troubleshooting
+
+The local o200k_base tokenizer provides a consistent estimate for visible
+prompt and reply text. Different models may count the same text differently.
+Prior context, hidden instructions, reasoning, media, files and tool calls
+can change actual usage. A provider’s plan allowance and a chat’s context
+window are separate limits.
+https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens
+
+If no usage appears, check that the popup says Tracking and refresh the
+chat tab. Check Chrome’s site access for the extension. Try sending a new
+plain text prompt with Enter or Send. New layouts, redirected pages,
+iframes, closed shadow roots, voice input, edits, regenerations, very long
+responses and unsent messages that clear the editor may cause missed or
+incorrect counts. A field can contain up to two million characters.
+Wait for a reply to finish before switching chats.
+
+Privacy and controls
+
+The extension processes chat text in the browser. It makes no external
+requests, stores no chat text and does not read passwords, cookies or
+API traffic. It saves counts by day and tool, temporary random identifiers
+for streaming updates, numeric snapshots, budgets and site settings.
+Recent automatic entries include a local identifier derived from the
+page path. The extension does not save the full address or page title.
+It saves icon positions and visibility separately for each tool.
+While waiting for a ChatGPT reply, it keeps temporary fingerprints of the
+prompt and page in browser session memory to match a refresh. It
+combines accounts used in the same browser profile. Daily totals are kept
+for up to 365 days. Use Export CSV for all saved totals. Clear history in
+Settings removes entries and snapshots while preserving budgets and sites.
+
+Press Tracking to pause automatic collection. Press Paused to resume.
+To uninstall, open chrome://extensions and remove Token Ledger. Export
+your totals first if you need a copy.
+
+Verification
+
+Twenty local logic and worker tests passed. The browser checks use
+Chromium 158 with simulated extension APIs and sample pages for all 15
+profiles. They include a three-entry repair case, a delayed input update,
+same-chat navigation and isolation between chats.
+This environment could not launch a full Chrome extension profile.
+Tests covered dragging, keyboard access, screen resizing, hidden icons,
+changing chats, new conversation addresses, live counts, per-tool totals,
+reply recovery, custom sites and percentage calculations.
+Signed-in provider pages were not tested. The included self-check verifies
+local components only. Interface changes can affect detection.
+
+Developer tests and third-party notices are in the tests folder and
+extension/lib/LICENSE.txt.

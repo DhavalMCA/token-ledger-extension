@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Token Ledger · Dashboard</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="icon" href="icons/48.png" />
+    <script defer src="core.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="dashboard.js"></script>
+  </head>
+  <body class="dashboard">
+    <header>
+      <div class="wrap line">
+        <div class="brand"><img src="icons/mark.svg" alt="" />Token Ledger</div>
+        <nav>
+          <a href="#overview">Overview</a><a href="#sites">Sites &amp; limits</a
+          ><a href="#settings">Settings</a>
+        </nav>
+        <button id="pause" class="pill"><i></i><span>Tracking</span></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="overview" class="page">
+        <div class="heading line">
+          <div>
+            <h1>Usage overview</h1>
+            <p id="dateRange"></p>
+          </div>
+          <div class="actions">
+            <button class="outline" id="csv"><span data-icon="download"></span>Export CSV</button
+            ><button id="manual"><span data-icon="plus"></span>Add usage</button>
+          </div>
+        </div>
+        <div class="seg" id="range">
+          <button value="day">Today</button><button value="7d">7 days</button
+          ><button value="30d">30 days</button><button value="month">This month</button>
+        </div>
+        <div class="summary">
+          <div class="stat"><span>Estimated tokens</span><strong id="total"></strong></div>
+          <div class="stat">
+            <span><i class="dot"></i>Input <small class="share" id="inShare"></small></span
+            ><strong id="input"></strong>
+          </div>
+          <div class="stat">
+            <span><i class="dot out"></i>Output <small class="share" id="outShare"></small></span
+            ><strong id="output"></strong>
+          </div>
+          <div class="stat"><span>Entries</span><strong id="entries"></strong></div>
+        </div>
+        <div class="grid">
+          <section class="card">
+            <div class="line">
+              <h2>Daily activity</h2>
+              <span class="muted" id="span"></span>
+            </div>
+            <div id="graph"></div>
+            <p class="hint" id="detail" aria-live="polite"></p>
+          </section>
+          <section class="hero">
+            <div class="line">
+              <h2>Personal budget</h2>
+              <button id="edit" class="ghost">Edit</button>
+            </div>
+            <div id="budgetCard"></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="line">
+            <h2>Usage by tool</h2>
+            <a href="#sites">Manage budgets <span data-icon="right"></span></a>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Input</th>
+                  <th>Output</th>
+                  <th>Total</th>
+                  <th>Entries</th>
+                  <th>Share of total</th>
+                  <th>Budget left</th>
+                </tr>
+              </thead>
+              <tbody id="activity"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Automatic entries count visible prompt and reply text using o200k_base. Hidden context, files,
+            images and reasoning can change what a provider charges. Budget balances use the current budget
+            period.
+          </p>
+        </section>
+      </section>
+      <section id="sites" class="page" hidden>
+        <div class="heading">
+          <h1>Sites &amp; limits</h1>
+          <p>Personal budgets reset at local midnight, on Mondays or on the first day of each month.</p>
+        </div>
+        <section class="card">
+          <h2>Provider balances</h2>
+          <p class="hint">
+            Open the provider’s usage settings in its own tab. Token Ledger reads supported English labels
+            while the panel is visible. Snapshots expire after 24 hours and may be out of date.
+          </p>
+          <div id="balances"></div>
+        </section>
+        <section class="card">
+          <div class="line">
+            <h2>Personal token budgets</h2>
+            <button id="budget"><span data-icon="plus"></span>Set budget</button>
+          </div>
+          <p class="hint">
+            These limits are for your own tracking. The toolbar badge turns amber at 80% and red at 100% of
+            any budget. Sending stays available.
+          </p>
+          <div id="limits"></div>
+        </section>
+        <section class="card">
+          <h2>Connected sites</h2>
+          <p class="hint">
+            Built-in profiles watch for new chat submissions. To add another site, open it and choose Enable
+            site in the extension popup. If the chat layout changes, you can adjust the CSS selectors for any
+            site.
+          </p>
+          <div id="connected"></div>
+        </section>
+      </section>
+      <section id="settings" class="page" hidden>
+        <div class="heading">
+          <h1>Settings</h1>
+          <p>Version 1.1.3 · Stored in this browser profile</p>
+        </div>
+        <section class="card">
+          <div class="line">
+            <div>
+              <h2>Extension self-check</h2>
+              <p class="hint">Test local storage, the background worker, tokenizer and site configuration.</p>
+            </div>
+            <button id="test">Run check</button>
+          </div>
+          <p id="diagnostic" role="status" class="hint"></p>
+        </section>
+        <section class="card prose">
+          <h2>Floating icon</h2>
+          <p>
+            Drag the green icon to move it. Token Ledger remembers the position for each AI tool. Click the
+            icon to see today’s estimates for This page or All pages on the same tool. Use the toolbar popup
+            to hide, show or reset the icon. You can also focus the icon and use the arrow keys to move it.
+          </p>
+          <p>
+            Page counts start with version 1.1.0. Earlier entries and manual logs are included in All pages.
+            Pages that use the same address path can share a count.
+          </p>
+          <h2>How tracking works</h2>
+          <p>
+            Press Enter or click Send in a supported web chat. Token Ledger waits for the editor to clear or
+            the prompt to appear, then counts the prompt and the visible reply. It updates the same entry as
+            the response streams. Old conversations are skipped.
+          </p>
+          <p>
+            Click the tracking button at the top to pause automatic tracking. The toolbar badge shows today’s
+            estimated tokens across all tools. Use Recover reply for a prompt without output. Use Edit output
+            to replace a partial count. Add completely missing entries with Add usage. Enter each item only
+            once.
+          </p>
+          <p>
+            One reference tokenizer makes sites comparable. The provider may use a different tokenizer and may
+            charge for tools, earlier messages and other context. A plan percentage and a personal token
+            budget measure different things.
+          </p>
+          <h2>Privacy</h2>
+          <p>
+            The extension processes message text locally. It sends no chat text to a server. It stores daily
+            totals by tool for up to 365 days, short-lived random IDs for streaming updates, numerical usage
+            snapshots, budgets, floating icon positions and selected custom sites. A local page identifier
+            groups recent entries without storing page titles or full addresses. During a ChatGPT refresh,
+            temporary fingerprints of the prompt and page help reconnect a pending reply for up to ten
+            minutes. It combines accounts used in this browser profile.
+          </p>
+          <h2>Troubleshooting</h2>
+          <p>
+            Refresh chat tabs after installation. If an entry is missing, check the popup on that site. Some
+            editors, embedded frames, voice input, regenerations, redirects and layout changes can prevent
+            detection. Use Add usage for missed entries. If tracking fails for a site, edit its selectors on
+            Sites &amp; limits.
+          </p>
+        </section>
+        <section class="card line">
+          <div>
+            <h2>Clear usage history</h2>
+            <p class="hint">Remove entries and provider snapshots. Keep budgets and site settings.</p>
+          </div>
+          <button class="danger" id="clear">Clear history</button>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

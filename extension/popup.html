@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Token Ledger</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script defer src="core.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header class="line">
+      <div class="brand"><img src="icons/mark.svg" alt="" />Token Ledger</div>
+      <button id="pause" class="pill"><i></i><span>Tracking</span></button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="line">
+          <div>
+            <div class="kicker">Estimated visible tokens today</div>
+            <strong id="used">0</strong><span id="entryCount"></span>
+          </div>
+          <div class="ring" id="ring"><b id="pct"></b><small id="ringNote"></small></div>
+        </div>
+        <div class="split">
+          <span><i class="dot"></i>Input <b id="input">0</b><small id="inShare"></small></span
+          ><span><i class="dot out"></i>Output <b id="output">0</b><small id="outShare"></small></span>
+        </div>
+        <button id="limit" class="budgetline">
+          <span id="left">Set a personal token budget</span><span data-icon="right"></span>
+        </button>
+      </section>
+      <div class="popupScroll">
+        <section class="current" id="current" hidden>
+          <div class="line">
+            <div>
+              <b id="where"></b>
+              <p id="status"></p>
+            </div>
+            <button class="small" id="enable" hidden>Enable site</button>
+          </div>
+          <div id="plan"></div>
+        </section>
+        <div class="line titleline">
+          <h2>Usage by tool</h2>
+          <button class="link" id="manual"><span data-icon="plus"></span>Add usage</button>
+        </div>
+        <div id="breakdown"></div>
+      </div>
+    </main>
+    <footer class="line">
+      <span class="muted"><span data-icon="lock"></span>Local only · v1.1.3</span
+      ><button id="open">Dashboard <span data-icon="arrow"></span></button>
+    </footer>
+  </body>
+</html>
